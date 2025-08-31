@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.V Fire Safety & Solutions</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+  body { line-height:1.6; background:#fafafa; color:#1d1d1d; }
+  header { background:#c62828; padding:15px 30px; position:sticky; top:0; z-index:1000; }
+  nav ul { list-style:none; display:flex; justify-content:center; gap:20px; }
+  nav ul li a { color:#fff; text-decoration:none; font-weight:bold; transition:0.3s; }
+  nav ul li a:hover { color:#ffebee; }
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 400px;          /* adjust height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #000;                /* dark text for plain background */
+  background-color:#fff;  /* light grey background */
+  padding: 20px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  line-height: 1.5;
+}
+
+.hero-content h2 {
+  color: #d62828;   /* red for company name */
+  font-size: 2rem;
+  margin: 15px 0 10px;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+/* Image menu styles */
+.image-menu {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 0;
+  margin: 0 0 20px 0; /* space below images */
+}
+
+.image-menu li img {
+  width: 100px;       /* adjust size */
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.image-menu li img:hover {
+  transform: scale(1.1);
+}
+
+
+
+  @keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+  @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+  #product h2 { text-align:center; font-size:2.5rem; margin-bottom:20px; color:#c62828; }
+  #product p.intro { text-align:center; max-width:700px; margin:0 auto 40px; color:#555; }
+
+  .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px; max-width:1200px; margin:auto; }
+
+  .product-card {
+    background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    display:flex; flex-direction:column; transition:0.3s transform, 0.3s box-shadow;
+  }
+  .product-card:hover { transform:translateY(-10px); box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+  .product-card img { width:100%; height:180px; object-fit:cover; transition:0.3s transform; }
+  .product-card:hover img { transform:scale(1.05); }
+
+  .product-card .content { padding:20px; flex:1; }
+  .product-card h3 { margin-bottom:10px; color:#c62828; }
+  .product-card p { font-size:0.95rem; color:#555; }
+
+  .product-card a {
+    display:block; text-align:center; padding:12px; background:#c62828;
+    color:#ffffff66; text-decoration:none; font-weight:bold; border-radius:0 0 10px 10px;
+    transition:0.3s;
+  }
+  .product-card a:hover { background:#a31f1f; }
+
+  /* Contact Section */
+  #contact { background:#fff; }
+  #contact h2 { text-align:center; font-size:2.5rem; margin-bottom:20px; color:#c62828; }
+  #contact form { max-width:600px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+  #contact input, #contact textarea { padding:12px; border:1px solid #ccc; border-radius:5px; font-size:1rem; }
+  #contact input:focus, #contact textarea:focus { outline:none; border-color:#c62828; box-shadow:0 0 5px rgba(198,40,40,0.5); }
+  #contact button { padding:12px; background:#c62828; color:#fff; border:none; font-size:1rem; cursor:pointer; border-radius:5px; transition:0.3s background; }
+  #contact button:hover { background:#a31f1f; }
+
+  footer { text-align:center; padding:20px; background:#c62828; color:#fff; margin-top:40px; }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #d51111;">
+  
+  <!-- Navigation -->
+  <nav>
+    <ul style="list-style: none; display: flex; gap: 15px; margin: 0; padding: 0;">
+      <li>
+        <a href="#home" style="background: #fff; color: #d51111; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; text-decoration: none;">
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="#product" style="background: #fff; color: #d51111; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; text-decoration: none;">
+          Product
+        </a>
+      </li>
+      <li>
+        <a href="#about" style="background: #fff; color: #d51111; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; text-decoration: none;">
+          About
+        </a>
+      </li>
+      <li>
+        <a href="#contact" style="background: #fff; color: #d51111; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; text-decoration: none;">
+          Contact
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Contact Details -->
+   <div style="font-size: 14px; color: #fff; text-align: right;">
+    📞 9949804822 / 7829473852 <br>
+    ✉️ svfireservices15@gmail.com
+  </div>
+
+</header>
+
+
+
+
+<section class="hero" id="home">
+  <p>
+  <div class="hero-content">
+    <ul class="image-menu">
+      <li><img src="safety first.png"></li>
+      <li><img src="fire safety.png"></li>
+      <li><img src="flameextingusher.png"></li>
+      <li><img src="recycle.png"></li>
+      <li><img src="health.png"></li>
+      <li><img src="cctv.png"></li>
+    </ul>
+
+    <h2>S.V. FIRE SERVICES &amp; SYSTEMS</h2>
+    <p># 26-79; Ramarajya Nagar; Kabela Road; Vijayawada -12</p>
+    <p>📞 9949804822 / 7829473852</p>
+    <p>✉️ svfireservices15@gmail.com</p>
+    <p>GST: 37AIJPR5802Q1ZI | TIN: 37717881327</p>
+  </div>
+  </p>
+</section>
+
+
+<section id="product" style="padding:50px; background:#f9f9f9; font-family:Arial, sans-serif;">
+  <h2 style="text-align:center; font-size:2rem; margin-bottom:30px; color:#d62828;">Our Safety Products</h2>
+
+  <div class="product-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;">
+
+    <!-- Fire Extinguishers -->
+    <div class="product-card">
+      <h3>🔥 Fire Extinguishers & Refilling</h3>
+      <img src="extinguisher.jpeg" alt="Fire Extinguishers">
+      <p>Complete range of extinguishers with refilling, maintenance and spares.</p>
+      <ul class="product-list">
+        <li>ABC Powder Fire Extinguishers</li>
+        <li>CO₂ Fire Extinguishers</li>
+        <li>Foam Fire Extinguishers</li>
+        <li>Water-Type Fire Extinguishers</li>
+        <li>Clean Agent / Gas-Based Extinguishers</li>
+        <li>Automatic Modular Fire Extinguishers</li>
+        <li>Refilling & Maintenance Services</li>
+        <li>Spare Parts (Nozzles, Pins, Brackets, Hoses)</li>
+      </ul>
+    </div>
+
+    <!-- Firefighting Equipment -->
+    <div class="product-card">
+      <h3>🚒 Firefighting Equipment</h3>
+      <img src="hose.jpeg" alt="Firefighting Equipment">
+      <p>Reliable firefighting gear, hoses, hydrants and water delivery systems.</p>
+      <ul class="product-list">
+        <li>Fire Hose Pipes (RRL, Delivery Hose)</li>
+        <li>Fire Hose Reels</li>
+        <li>Hydrant Valves & Accessories</li>
+        <li>Hose Boxes & Cabinets</li>
+        <li>Branch Pipes & Nozzles</li>
+        <li>Fire Buckets & Stands</li>
+        <li>Fire Pumps</li>
+      </ul>
+    </div>
+
+    <!-- Safety Equipment & PPE -->
+    <div class="product-card">
+      <h3>🧯 Safety Equipment & PPE</h3>
+      <img src="equipment.png" alt="Safety Equipment">
+      <p>Protective clothing, helmets, gloves, masks and breathing apparatus.</p>
+      <ul class="product-list">
+        <li>Fire Proximity Suits</li>
+        <li>Heat-Resistant Gloves</li>
+        <li>Safety Helmets & Face Shields</li>
+        <li>Safety Shoes & Gumboots</li>
+        <li>Reflective Jackets</li>
+        <li>Goggles & Eye Protection</li>
+        <li>Ear Protection (Plugs, Muffs)</li>
+        <li>SCBA Sets & Escape Masks</li>
+      </ul>
+    </div>
+
+    <!-- Electrical & Emergency Safety -->
+    <div class="product-card">
+      <h3>⚡ Electrical & Emergency Safety</h3>
+      <img src="alarm.png" alt="Electrical & Emergency Safety">
+      <p>Fire alarms, sirens, PA systems and emergency lighting solutions.</p>
+      <ul class="product-list">
+        <li>Fire Alarm Systems (Smoke, Heat, MCPs)</li>
+        <li>Public Address / Hooter Systems</li>
+        <li>Emergency Lights & Exit Lights</li>
+        <li>Sirens & Sounders</li>
+        <li>Electrical Safety Kits</li>
+      </ul>
+    </div>
+
+    <!-- Signages -->
+    <div class="product-card">
+      <h3>📋 Signage & Safety Communication</h3>
+      <img src="exit-sign.jpg" alt="Safety Signages">
+      <p>Clear, visible safety signs and communication boards.</p>
+      <ul class="product-list">
+        <li>Fire Exit Signs</li>
+        <li>Fire Action Notices</li>
+        <li>Safety Posters & Boards</li>
+        <li>Glow-in-the-Dark Signs</li>
+        <li>Floor Markings & Direction Boards</li>
+      </ul>
+    </div>
+
+    <!-- Industrial & PPE Safety -->
+    <div class="product-card">
+      <h3>🛡️ Industrial & PPE Safety</h3>
+      <img src="cctv.png" alt="Industrial Safety & PPE">
+      <p>Essential personal protective equipment for industrial safety.</p>
+      <ul class="product-list">
+        <li>Fire Proximity Suits</li>
+        <li>Heat-Resistant Gloves</li>
+        <li>Safety Helmets & Face Shields</li>
+        <li>Safety Shoes & Gumboots</li>
+        <li>Reflective Jackets</li>
+        <li>Goggles & Eye Protection</li>
+        <li>Ear Protection (Plugs, Muffs)</li>
+        <li>SCBA Sets & Escape Masks</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .product-card {
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 3px 6px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:transform 0.3s, box-shadow 0.3s;
+    cursor:pointer;
+  }
+
+  .product-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 6px 12px rgba(0,0,0,0.15);
+  }
+
+  .product-card h3 {
+    color:orange;
+    margin-bottom:10px;
+    font-size:1.1rem;
+  }
+
+.product-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0 auto 10px auto; /* top:0, right:auto, bottom:10px, left:auto */
+  display: block; /* makes margin auto work */
+}
+
+  .product-card p {
+    font-size:0.9rem;
+    color:#333;
+    margin-bottom:10px;
+  }
+
+  .product-list {
+    list-style:square;
+    padding-left:20px;
+    color:#d62828;
+    font-size:0.85rem;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.3s ease;
+  }
+
+  .product-card:hover .product-list {
+    max-height:500px; /* show list on hover */
+  }
+
+  .product-list li {
+    margin-bottom:5px;
+  }
+
+  #about {
+  background-color: #f9f9f9;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  max-width: 1324px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  text-align: center;
+  color: #333;
+}
+
+#about p {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+/* Grid for product images */
+.product-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* responsive grid */
+  gap: 25px;
+  justify-items: center; /* center each image in its cell */
+}
+
+.product-images img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.product-images img:hover {
+  transform: scale(1.05);
+}
+</style>
+
+
+
+
+<section id="about">
+  <p>
+    <h3>
+    We specialize in fire and safety, providing reliable solutions to help you maintain a safe environment while staying informed about potential fire hazards.
+  </h3>
+  </p>
+
+  <div class="product-images">
+    <img src="5.jpeg">
+    <img src="2.jpeg">
+    <img src="safety.png">
+    <img src="4.jpeg">
+    <img src="camera.png">
+    <img src="cctv.png">
+    <img src="bucket.png">
+    <img src="safety gear.png">
+    <img src="safetysuit.png">
+    <img src="sprinkler.png">
+    <img src="health.png">
+    <img src="symbol.png">
+    <img src="firealarm.png">
+    <img src="detector.png">
+    <img src="allextinguishers.png">
+  </div>
+</section>
+
+
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form id="contactForm" action="mailto:svfireservices15@gmail.com" method="post" enctype="text/plain">
+    <input type="text" id="name" name="name" placeholder="Your Name" required>
+    <input type="email" id="email" name="email" placeholder="Your Email" required>
+    <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    // Optional: show alert when form is submitted
+    alert('Thank you, ' + document.getElementById('name').value + '! Your request has been sent.');
+    // Note: Do NOT call e.preventDefault() here if you want the mail client to open
+  });
+</script>
+
+
+<footer>
+  <p>&copy; 2025 S.V Fire Services and Systems | All Rights Reserved</p>
+</footer>
+
+<script>
+  // Form submit alert
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    // Optional: show alert when form is submitted
+    alert('Thank you, ' + document.getElementById('name').value + '! Your request has been sent.');
+    // Note: Do NOT call e.preventDefault() here if you want the mail client to open
+  });
+
+
+  // Smooth scroll for Inquire Now buttons (optional extra)
+  const buttons = document.querySelectorAll('.product-card a');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
